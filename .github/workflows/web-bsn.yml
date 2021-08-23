@@ -1,10 +1,6 @@
 name: Build BSN Web
 
 on:
-  push:
-    branches:
-      - bsn
-
   workflow_dispatch:
 
 env:
@@ -18,7 +14,7 @@ env:
   enable_auth: true
   cos_bucket: bsn-eth-1303090311
   cos_region: ap-singapore
-  dns_path: https://bsn-eth.ide.black/
+  dns_path: https://ethide.bsnbase.io/
 
 jobs:
   # Build and release
@@ -50,7 +46,7 @@ jobs:
       - name: Checkout ${{ env.project_name }}
         uses: actions/checkout@v2
         with:
-          ref: master
+          ref: bsn
           path: ./studio
 
       - name: Replace .env
